@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
+import 'MoneyManagementApp/money_management_app.dart';
+import 'ProductListAPPAPI/screen/product_list_app.dart';
+import 'ToDoApp/to_do_app.dart';
 import 'WaterTrackerApp/WaterTracker.dart';
 import 'calculator_app.dart';
+import 'home_button.dart';
 
 class Home extends StatelessWidget {
   const Home({super.key});
@@ -35,44 +39,30 @@ class Home extends StatelessWidget {
                     ),
                   child: Column(
                     children: [
-                      ElevatedButton(onPressed: (){
-                        Navigator.push(context, MaterialPageRoute(builder: (context)=> CalculatorApp()));
-                      },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.purple,
-                          foregroundColor: Colors.white,
-                        ),
-                          child: Text('Calculator App',
-                            style: TextStyle(
-                              fontSize: 25,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.blue,
-
-                            ),
+                      Column(
+                        children:  [
+                          HomeButton(
+                            title: "Calculator App",
+                            page: CalculatorApp(),
                           ),
-
-
-                      ),
-                      SizedBox(height: 20,),
-                      ElevatedButton(onPressed: (){
-                        Navigator.push(context, MaterialPageRoute(builder: (context)=> Watertracker()));
-                      },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.purple,
-                          foregroundColor: Colors.white,
-
-                        ),
-                        child: Text('Water Tracker App',
-                          style: TextStyle(
-                            fontSize: 25,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.blue,
-
+                          HomeButton(
+                            title: "Water Tracker App",
+                            page: Watertracker(),
                           ),
-                        ),
-
-
-                      ),
+                          HomeButton(
+                            title: "Money Management",
+                            page: MoneyManagementApp(),
+                          ),
+                          HomeButton(
+                            title: "To Do App",
+                            page: ToDoApp(),
+                          ),
+                          HomeButton(
+                            title: "Product List",
+                            page: ProductListApp(),
+                          ),
+                        ],
+                      )
 
                     ],
                   ),
